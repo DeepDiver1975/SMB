@@ -93,11 +93,11 @@ class Connection extends RawConnection {
 	 * @return no-return
 	 */
 	private function unknownError($promptLine = '') {
-		if ($promptLine) { //maybe we have some error we missed on the previous line
+		if ($promptLine !== false) { //maybe we have some error we missed on the previous line
 			throw new ConnectException('Unknown error (' . $promptLine . ')');
 		} else {
 			$error = $this->readError(); // maybe something on stderr
-			if ($error) {
+			if ($error !== false) {
 				throw new ConnectException('Unknown error (stderr: ' . $error . ')');
 			} else {
 				throw new ConnectException('Unknown error');

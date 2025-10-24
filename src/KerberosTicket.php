@@ -47,7 +47,7 @@ class KerberosTicket {
 	 */
 	public static function fromEnv(): ?KerberosTicket {
 		$ticketName = getenv("KRB5CCNAME");
-		if (!$ticketName) {
+		if ($ticketName === false) {
 			return null;
 		}
 		$krb5 = new KRB5CCache();

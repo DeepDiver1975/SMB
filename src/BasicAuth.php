@@ -33,7 +33,7 @@ class BasicAuth implements IAuth {
 	}
 
 	public function getExtraCommandLineArguments(): string {
-		return ($this->workgroup) ? '-W ' . escapeshellarg($this->workgroup) : '';
+		return ($this->workgroup !== null) ? '-W ' . escapeshellarg($this->workgroup) : '';
 	}
 
 	public function setExtraSmbClientOptions($smbClientState): void {
