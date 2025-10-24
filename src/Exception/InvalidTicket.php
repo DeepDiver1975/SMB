@@ -9,5 +9,4 @@ declare(strict_types=1);
 namespace Icewind\SMB\Exception;
 
 class InvalidTicket extends Exception {
-
 }

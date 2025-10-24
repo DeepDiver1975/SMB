@@ -26,7 +26,7 @@ class KerberosTicket {
 		return $this->cacheName;
 	}
 
-	public function getName(): string{
+	public function getName(): string {
 		return $this->krb5->getName();
 	}
 

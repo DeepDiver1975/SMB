@@ -349,7 +349,7 @@ class Share extends AbstractShare {
 		$connection->write('get ' . $source . ' ' . $this->system->getFD(5));
 		$connection->write('exit');
 		$fh = $connection->getFileOutputStream();
-		$fh = CallbackWrapper::wrap($fh, function() use ($connection) {
+		$fh = CallbackWrapper::wrap($fh, function () use ($connection) {
 			$connection->write('');
 		});
 		if (!is_resource($fh)) {
@@ -379,7 +379,7 @@ class Share extends AbstractShare {
 
 		// use a close callback to ensure the upload is finished before continuing
 		// this also serves as a way to keep the connection in scope
-		$stream = CallbackWrapper::wrap($fh, function() use ($connection) {
+		$stream = CallbackWrapper::wrap($fh, function () use ($connection) {
 			$connection->write('');
 		}, null, function () use ($connection) {
 			$connection->close(false); // dont terminate, give the upload some time
