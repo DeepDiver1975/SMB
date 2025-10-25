@@ -1,7 +1,7 @@
 {
-  "host": "skybox.icewind.link",
+  "host": "172.17.0.2",
   "user": "test",
   "password": "test",
   "share": "test",
-  "root": "test"
+  "root": ""
 }
