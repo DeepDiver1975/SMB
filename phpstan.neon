@@ -1,0 +1,7 @@
+parameters:
+    level: 3
+    paths:
+        - src
+    stubFiles:
+        - stubs/krb.stub
+        - stubs/smbclient.stub
