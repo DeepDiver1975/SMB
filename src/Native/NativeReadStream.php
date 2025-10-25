@@ -78,7 +78,7 @@ final class NativeReadStream extends NativeStream {
 		return $this->readBuffer->remaining() <= 0 && parent::stream_eof();
 	}
 
-	public function stream_tell() {
+	public function stream_tell(): int {
 		return $this->pos;
 	}
 

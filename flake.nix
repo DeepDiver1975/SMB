@@ -9,6 +9,6 @@
   outputs = {flakelight-php, ...}:
     flakelight-php ./. {
       vendorHash = "sha256-biMQm0+JPJxnxlnvZMpVNhd3s/KPno8LQ/kL8D5xrHU=";
-      phpExtensions = all: with all; [smbclient];
+      phpExtensions = all: with all; [smbclient krb5];
     };
 }

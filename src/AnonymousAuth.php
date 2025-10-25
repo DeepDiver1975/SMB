@@ -13,7 +13,7 @@ final class AnonymousAuth implements IAuth {
 		return null;
 	}
 
-	public function getWorkgroup(): ?string {
+	public function getWorkgroup(): string {
 		return 'dummy';
 	}
 

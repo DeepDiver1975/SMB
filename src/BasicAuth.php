@@ -20,7 +20,7 @@ final class BasicAuth implements IAuth {
 		$this->password = $password;
 	}
 
-	public function getUsername(): ?string {
+	public function getUsername(): string {
 		return $this->username;
 	}
 
@@ -28,7 +28,7 @@ final class BasicAuth implements IAuth {
 		return $this->workgroup;
 	}
 
-	public function getPassword(): ?string {
+	public function getPassword(): string {
 		return $this->password;
 	}
 
