@@ -11,7 +11,7 @@ use Icewind\SMB\Exception\Exception;
 use Icewind\SMB\Exception\NotFoundException;
 use Icewind\SMB\IFileInfo;
 
-class NativeFileInfo implements IFileInfo {
+final class NativeFileInfo implements IFileInfo {
 	/** @var string */
 	protected $path;
 	/** @var string */

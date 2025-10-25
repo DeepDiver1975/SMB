@@ -8,7 +8,7 @@ namespace Icewind\SMB;
 
 use Icewind\SMB\Exception\Exception;
 
-class System implements ISystem {
+final class System implements ISystem {
 	/** @var (string|null)[] */
 	private $paths = [];
 

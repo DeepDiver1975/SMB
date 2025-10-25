@@ -8,7 +8,7 @@ namespace Icewind\SMB;
 
 use Icewind\SMB\Exception\Exception;
 
-class AnonymousAuth implements IAuth {
+final class AnonymousAuth implements IAuth {
 	public function getUsername(): ?string {
 		return null;
 	}

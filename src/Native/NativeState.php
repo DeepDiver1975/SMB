@@ -28,7 +28,7 @@ use Icewind\SMB\IOptions;
 /**
  * Low level wrapper for libsmbclient-php with error handling
  */
-class NativeState {
+final class NativeState {
 	/** @var resource|null */
 	protected $state = null;
 

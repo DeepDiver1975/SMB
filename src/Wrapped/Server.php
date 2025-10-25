@@ -16,7 +16,7 @@ use Icewind\SMB\Exception\InvalidHostException;
 use Icewind\SMB\IShare;
 use Icewind\SMB\ISystem;
 
-class Server extends AbstractServer {
+final class Server extends AbstractServer {
 	/**
 	 * Check if the smbclient php extension is available
 	 *

@@ -20,7 +20,7 @@ use Icewind\SMB\Exception\NoLoginServerException;
 use Icewind\SMB\Exception\NotEmptyException;
 use Icewind\SMB\Exception\NotFoundException;
 
-class Parser {
+final class Parser {
 	const MSG_NOT_FOUND = 'Error opening local file ';
 
 	/**

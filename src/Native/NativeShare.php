@@ -22,7 +22,7 @@ use Icewind\SMB\IServer;
 use Icewind\SMB\Wrapped\Server;
 use Icewind\SMB\Wrapped\Share;
 
-class NativeShare extends AbstractShare {
+final class NativeShare extends AbstractShare {
 	/**
 	 * @var IServer $server
 	 */

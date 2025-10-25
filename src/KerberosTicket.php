@@ -11,7 +11,7 @@ namespace Icewind\SMB;
 use Icewind\SMB\Exception\InvalidTicket;
 use KRB5CCache;
 
-class KerberosTicket {
+final class KerberosTicket {
 	/** @var KRB5CCache */
 	private $krb5;
 	/** @var string */

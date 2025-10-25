@@ -11,7 +11,7 @@ use Icewind\SMB\StringBuffer;
 /**
  * Stream optimized for read only usage
  */
-class NativeReadStream extends NativeStream {
+final class NativeReadStream extends NativeStream {
 	const CHUNK_SIZE = 1048576; // 1MB chunks
 
 	/** @var StringBuffer */

@@ -6,7 +6,7 @@
 
 namespace Icewind\SMB;
 
-class BasicAuth implements IAuth {
+final class BasicAuth implements IAuth {
 	/** @var string */
 	private $username;
 	/** @var string|null */
