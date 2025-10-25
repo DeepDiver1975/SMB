@@ -18,7 +18,7 @@ jobs:
       - name: Setup PHP
         uses: https://github.com/shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
+          php-version: '8.2'
           extensions: apcu
       - name: Composer
         run: composer install
@@ -34,7 +34,6 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
@@ -133,7 +132,7 @@ jobs:
       - name: Setup PHP
         uses: https://github.com/shivammathur/setup-php@v2
         with:
-          php-version: 8.1
+          php-version: 8.2
           extensions: apcu, smbclient
           coverage: pcov
       - name: Composer
@@ -189,13 +188,12 @@ jobs:
 
   static-psalm-analysis:
     runs-on: ubuntu-latest
-    name: Psalm static analysis
+    name: Psalm static analysis - PHP ${{ matrix.php-version }}
 
     strategy:
       fail-fast: false
       matrix:
         php-version:
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
