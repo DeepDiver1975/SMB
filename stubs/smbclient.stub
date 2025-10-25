@@ -59,8 +59,7 @@ function smbclient_option_set($state, int $option, $value) {
 #if HAVE_SMBC_SETOPTIONPROTOCOLS
 /**
  * @param resource $state
- * @param mixed $value
- * @return mixed
+ * @return bool
  */
 function smbclient_client_protocols($state, string $minproto = null, string $maxproto = null): bool {
 }
@@ -77,6 +76,7 @@ function smbclient_opendir($state, string $path) {
 /**
  * @param resource $state
  * @param resource $dir
+ * @return false|string[]
  */
 function smbclient_readdir($state, $dir): false|array {
 }
@@ -90,7 +90,7 @@ function smbclient_closedir($state, $dir): bool {
 
 /**
  * @param resource $state
- * @return false|resource
+ * @return false|array<string|int,int>
  */
 function smbclient_stat($state, string $path): false|array {
 }
@@ -98,6 +98,7 @@ function smbclient_stat($state, string $path): false|array {
 /**
  * @param resource $state
  * @param resource $file
+ * @return false|array<string|int,int>
  */
 function smbclient_fstat($state, $file): false|array {
 }
@@ -190,6 +191,7 @@ function smbclient_utimes($state, string $path, int $mtime = -1, int $atime = -1
 
 /**
  * @param resource $state
+ * @return false|string[]
  */
 function smbclient_listxattr($state, string $path): false|array {
 }
@@ -214,7 +216,7 @@ function smbclient_removexattr($state, string $path, string $name): bool {
 
 /**
  * @param resource $state
- * @return false|resource
+ * @return false|array<string|int,int>
  */
 function smbclient_statvfs($state, string $path): false|array {
 }
@@ -222,6 +224,7 @@ function smbclient_statvfs($state, string $path): false|array {
 /**
  * @param resource $state
  * @param resource $file
+ * @return false|array<string|int,int>
  */
 function smbclient_fstatvfs($state, $file): false|array {
 }

@@ -6,14 +6,23 @@
  */
 
 class KRB5CCache {
+	/**
+	 * @return string[]
+	 */
 	public function getEntries(): array {
 		return [];
 	}
 	public function getName(): string {
 		return "";
 	}
+	/**
+	 * @param string[] $flags
+	 */
 	public function initKeytab(string $principal, string $keytab, array $flags = []): void {
 	}
+	/**
+	 * @param string[] $flags
+	 */
 	public function initPassword(string $principal, string $password, array $flags = []): void {
 	}
 	public function isValid(): bool {
