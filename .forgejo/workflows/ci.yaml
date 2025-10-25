@@ -18,7 +18,7 @@ jobs:
       - name: Setup PHP
         uses: https://github.com/shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: "8.2"
           extensions: apcu
       - name: Composer
         run: composer install
@@ -44,7 +44,9 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
       - name: Install packages
@@ -71,7 +73,9 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command:
+            php ./vendor/bin/phpunit tests -c tests/phpunit.xml
+            --coverage-clover=coverage.xml
         env:
           BACKEND: smbclient
       - name: PHPUnit Tests - libsmbclient
@@ -80,7 +84,9 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command:
+            php ./vendor/bin/phpunit tests -c tests/phpunit.xml
+            --coverage-clover=coverage.xml
         env:
           BACKEND: libsmbclient
       - uses: https://github.com/codecov/codecov-action@v3
@@ -89,7 +95,9 @@ jobs:
 
   smb-versions:
     runs-on: ubuntu-22.04
-    name: Unit tests - Samba ${{ matrix.server-version }} - smbclient ${{ matrix.client-version }}
+    name:
+      Unit tests - Samba ${{ matrix.server-version }} - smbclient ${{
+      matrix.client-version }}
 
     strategy:
       fail-fast: false
@@ -115,7 +123,9 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
       - name: Setup smbclient
@@ -146,7 +156,9 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command:
+            php ./vendor/bin/phpunit tests -c tests/phpunit.xml
+            --coverage-clover=coverage.xml
         env:
           BACKEND: smbclient
       - uses: https://github.com/codecov/codecov-action@v3
@@ -163,7 +175,9 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
       - uses: actions/checkout@v4
@@ -182,7 +196,9 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command:
+            php ./vendor/bin/phpunit tests -c tests/phpunit.xml
+            --coverage-clover=coverage.xml
         env:
           BACKEND: smbclient
 

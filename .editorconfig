@@ -6,6 +6,7 @@ end_of_line=lf
 insert_final_newline=false
 indent_style=space
 indent_size=4
+insert_final_newline=true
 
 [{composer.lock,.babelrc,.stylelintrc,.eslintrc,jest.config,*.bowerrc,*.jsb3,*.jsb2,*.json}]
 indent_style=space
@@ -15,7 +16,7 @@ indent_size=2
 indent_style=tab
 tab_width=4
 
-[{*.module,*.hphp,*.phtml,*.php5,*.php4,*.php,*.inc}]
+[{*.module,*.hphp,*.phtml,*.php5,*.php4,*.php,*.phpstub,*.inc}]
 indent_style=tab
 tab_width=4
 
