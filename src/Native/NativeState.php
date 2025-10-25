@@ -322,7 +322,7 @@ class NativeState {
 		if (!$this->state) {
 			throw new ConnectionException("Not connected");
 		}
-		if ($length) {
+		if ($length !== null) {
 			$result = @smbclient_write($this->state, $file, $data, $length);
 		} else {
 			$result = @smbclient_write($this->state, $file, $data);

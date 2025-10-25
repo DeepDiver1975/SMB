@@ -129,9 +129,17 @@ class NativeFileInfo implements IFileInfo {
 		$attribute = $this->share->getAttribute($this->path, 'system.nt_sec_desc.acl.*+');
 
 		foreach (explode(',', $attribute) as $acl) {
-			list($user, $permissions) = explode(':', $acl, 2);
+			$parts = explode(':', $acl, 2);
+			if (count($parts) !== 2) {
+				continue;
+			}
+			list($user, $permissions) = $parts;
 			$user = trim($user, '\\');
-			list($type, $flags, $mask) = explode('/', $permissions);
+			$parts = explode('/', $permissions);
+			if (count($parts) < 3) {
+				continue;
+			}
+			list($type, $flags, $mask) = $parts;
 			$mask = hexdec($mask);
 
 			$acls[$user] = new ACL((int)$type, (int)$flags, (int)$mask);

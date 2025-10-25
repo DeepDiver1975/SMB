@@ -23,7 +23,7 @@ class Exception extends \Exception {
 	 */
 	public static function unknown(?string $path, $error): Exception {
 		$message = 'Unknown error (' . (string)$error . ')';
-		if ($path) {
+		if ($path !== null) {
 			$message .= ' for ' . $path;
 		}
 
