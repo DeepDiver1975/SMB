@@ -88,7 +88,7 @@ final class Connection extends RawConnection {
 	}
 
 	/**
-	 * @param string|bool $promptLine (optional) prompt line that might contain some info about the error
+	 * @param string|false $promptLine (optional) prompt line that might contain some info about the error
 	 * @throws ConnectException
 	 * @return no-return
 	 */

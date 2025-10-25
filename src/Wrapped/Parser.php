@@ -159,7 +159,7 @@ final class Parser {
 			throw new Exception("Malformed state response from server");
 		}
 		return [
-			'mtime' => strtotime($data['write_time']),
+			'mtime' => (int)strtotime($data['write_time']),
 			'mode'  => hexdec(substr($data['attributes'], $attributeStart + 1, -1)),
 			'size'  => isset($data['stream']) ? (int)(explode(' ', $data['stream'])[1]) : 0
 		];
@@ -182,7 +182,7 @@ final class Parser {
 				list(, $name, $mode, $size, $time) = $matches;
 				if ($name !== '.' and $name !== '..') {
 					$mode = $this->parseMode(strtoupper($mode));
-					$time = strtotime($time . ' ' . $this->timeZone);
+					$time = (int)strtotime($time . ' ' . $this->timeZone);
 					$path = $basePath . '/' . $name;
 					$content[] = new FileInfo($path, $name, (int)$size, $time, $mode, function () use ($aclCallback, $path): array {
 						return $aclCallback($path);
