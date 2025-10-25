@@ -46,11 +46,11 @@
         "phps": "phps"
       },
       "locked": {
-        "lastModified": 1761424893,
-        "narHash": "sha256-vBYj2I6xdVImVAMU7u1CCZkZELIbbo6dzAo/9pSc6RI=",
+        "lastModified": 1761438617,
+        "narHash": "sha256-9j8gFMuUtd4LTOQkHBltxouXp7lvPxgE0r4uCW96Syk=",
         "ref": "refs/heads/main",
-        "rev": "a59a517f661f7381303588ad20c945ddf916ff5c",
-        "revCount": 7,
+        "rev": "a7d73a95377469d26c3cde813b32f4e8666dbfbc",
+        "revCount": 11,
         "type": "git",
         "url": "https://codeberg.org/icewind/flakelight-php.git"
       },

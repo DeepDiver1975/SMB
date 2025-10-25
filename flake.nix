@@ -8,7 +8,8 @@
   };
   outputs = {flakelight-php, ...}:
     flakelight-php ./. {
-      vendorHash = "sha256-biMQm0+JPJxnxlnvZMpVNhd3s/KPno8LQ/kL8D5xrHU=";
+      vendorHash = "sha256-Pj19ClD0+4ONc0i3CJQ3GroaSc/039CixNuTjhXIQy4=";
       phpExtensions = all: with all; [smbclient krb5];
+      testDependencies = pkgs: with pkgs; [samba];
     };
 }
