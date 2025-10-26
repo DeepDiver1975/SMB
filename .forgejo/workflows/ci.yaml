@@ -10,33 +10,29 @@ on:
 name: CI
 
 jobs:
-  php-cs-fixer:
-    name: PHP-CS-Fixer
-    runs-on: ubuntu-latest
+  checks:
+    name: Nix checks
+    runs-on: nix
     steps:
       - uses: actions/checkout@v4
-      - name: Setup PHP
-        uses: https://github.com/shivammathur/setup-php@v2
+      - uses: https://codeberg.org/icewind/attic-action@v1
         with:
-          php-version: '8.2'
-          extensions: apcu
-      - name: Composer
-        run: composer install
-      - name: PHP-CS-Fixer
-        run: |
-          composer run cs:check
+          name: link
+          instance: https://cache.icewind.link
+          authToken: "${{ secrets.ATTIC_TOKEN }}"
+      - run: nix flake check --keep-going
 
   php-versions:
-    runs-on: ubuntu-22.04
+    runs-on: nix
     name: Unit tests - PHP ${{ matrix.php-version }}
 
     strategy:
       fail-fast: false
       matrix:
         php-version:
-          - "8.2"
-          - "8.3"
-          - "8.4"
+          - "82"
+          - "83"
+          - "84"
 
     services:
       samba:
@@ -44,52 +40,44 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
-      - name: Install packages
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y smbclient libsmbclient-dev
       - uses: actions/checkout@v4
-      - name: Setup PHP
-        uses: https://github.com/shivammathur/setup-php@v2
+      - uses: https://codeberg.org/icewind/attic-action@v1
         with:
-          php-version: "${{ matrix.php-version }}"
-          extensions: apcu, smbclient
-          coverage: pcov
+          name: link
+          instance: https://cache.icewind.link
+          authToken: "${{ secrets.ATTIC_TOKEN }}"
       - name: Composer
-        run: composer install
+        run: |
+          cp -r $(nix build .#vendor --print-out-paths --no-link)/vendor vendor
       - name: Config
         run: |
           echo '{"host": "samba","user": "test","password": "test","share": "test","root": ""}' > tests/config.json
+      - name: Setup phpunit
+        run: |
+          nix build .#apps.x86_64-linux.phpunit${{ matrix.php-version }}.program
       - name: PHPUnit Tests - smbclient
-        uses: https://github.com/nick-invision/retry@v2
-        with:
-          timeout_minutes: 2
-          max_attempts: 3
-          retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+        run:
+          nix run .#phpunit${{ matrix.php-version }} -- tests -c
+          tests/phpunit.xml
         env:
           BACKEND: smbclient
       - name: PHPUnit Tests - libsmbclient
-        uses: https://github.com/nick-invision/retry@v2
-        with:
-          timeout_minutes: 2
-          max_attempts: 3
-          retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+        run: |
+          mkdir -p /var/lock
+          nix run .#phpunit${{ matrix.php-version }} -- tests -c tests/phpunit.xml
         env:
           BACKEND: libsmbclient
-      - uses: https://github.com/codecov/codecov-action@v3
-        with:
-          files: ./coverage.xml
 
   smb-versions:
     runs-on: ubuntu-22.04
-    name: Unit tests - Samba ${{ matrix.server-version }} - smbclient ${{ matrix.client-version }}
+    name:
+      Unit tests - Samba ${{ matrix.server-version }} - smbclient ${{
+      matrix.client-version }}
 
     strategy:
       fail-fast: false
@@ -115,7 +103,9 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
       - name: Setup smbclient
@@ -134,7 +124,6 @@ jobs:
         with:
           php-version: 8.2
           extensions: apcu, smbclient
-          coverage: pcov
       - name: Composer
         run: composer install
       - name: Config
@@ -146,12 +135,9 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml
         env:
           BACKEND: smbclient
-      - uses: https://github.com/codecov/codecov-action@v3
-        with:
-          files: ./coverage.xml
 
   alpine-test:
     runs-on: alpine-latest
@@ -163,7 +149,9 @@ jobs:
         env:
           ACCOUNT_test: test
           UID_test: 1000
-          SAMBA_VOLUME_CONFIG_test: "[test]; path=/tmp; valid users = test; guest ok = no; read only = no; browseable = yes"
+          SAMBA_VOLUME_CONFIG_test:
+            "[test]; path=/tmp; valid users = test; guest ok = no; read only =
+            no; browseable = yes"
 
     steps:
       - uses: actions/checkout@v4
@@ -182,64 +170,6 @@ jobs:
           timeout_minutes: 2
           max_attempts: 3
           retry_on: timeout
-          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml --coverage-clover=coverage.xml
+          command: php ./vendor/bin/phpunit tests -c tests/phpunit.xml
         env:
           BACKEND: smbclient
-
-  static-psalm-analysis:
-    runs-on: ubuntu-latest
-    name: Psalm static analysis - PHP ${{ matrix.php-version }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        php-version:
-          - "8.2"
-          - "8.3"
-          - "8.4"
-
-    steps:
-      - name: krb5-dev
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libkrb5-dev libsmbclient-dev
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up php
-        uses: https://github.com/shivammathur/setup-php@master
-        with:
-          php-version: "${{ matrix.php-version }}"
-          tools: composer:v2
-          coverage: none
-          extensions: apcu, smbclient, krb5
-        env:
-          fail-fast: true
-      - name: Install dependencies
-        run: composer i
-      - name: Run coding standards check
-        run: composer run psalm
-
-  phpstan:
-    name: PHPStan Static Analysis
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: krb5-dev
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libkrb5-dev
-      - uses: actions/checkout@v4
-      - name: Setup PHP
-        uses: https://github.com/shivammathur/setup-php@v2
-        with:
-          php-version: 8.3
-          extensions: apcu, smbclient, krb5
-        env:
-          fail-fast: true
-      - name: Composer
-        run: composer install
-      - env:
-          BACKEND: smbclient
-        run: php ./vendor/bin/phpstan analyse --level 6 src

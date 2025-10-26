@@ -6,7 +6,7 @@
 
 namespace Icewind\SMB;
 
-class Options implements IOptions {
+final class Options implements IOptions {
 	/** @var int */
 	private $timeout = 20;
 

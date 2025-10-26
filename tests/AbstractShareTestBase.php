@@ -27,7 +27,7 @@ use Icewind\SMB\Options;
 use Icewind\SMB\System;
 use Icewind\SMB\TimeZoneProvider;
 
-abstract class AbstractShareTest extends TestCase {
+abstract class AbstractShareTestBase extends TestCase {
 	/**
 	 * @var \Icewind\SMB\IServer $server
 	 */

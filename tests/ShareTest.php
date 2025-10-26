@@ -14,7 +14,7 @@ use Icewind\SMB\System;
 use Icewind\SMB\TimeZoneProvider;
 use Icewind\SMB\Wrapped\Server as NormalServer;
 
-class ShareTest extends AbstractShareTest {
+class ShareTest extends AbstractShareTestBase {
 	public function getServerClass(): string {
 		$this->requireBackendEnv('smbclient');
 		return NormalServer::class;

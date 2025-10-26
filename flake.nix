@@ -1,34 +1,15 @@
 {
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-25.05";
-    flakelight = {
-      url = "github:nix-community/flakelight";
+    flakelight-php = {
+      url = "git+https://codeberg.org/icewind/flakelight-php.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = {flakelight, ...}:
-    flakelight ./. {
-      formatters = pkgs: {
-        "*.php" = pkgs.lib.getExe pkgs.php84.packages.php-cs-fixer;
-      };
-      devShell.packages = pkgs: let
-        php_version = "81";
-        php = pkgs.pkgs."php${php_version}".buildEnv {
-          extensions = {
-            enabled,
-            all,
-          }:
-            enabled
-            ++ (with all; [
-              dom
-              simplexml
-              tokenizer
-              filter
-            ]);
-        };
-      in [
-        php.packages.composer
-        php
-      ];
+  outputs = {flakelight-php, ...}:
+    flakelight-php ./. {
+      vendorHash = "sha256-Pj19ClD0+4ONc0i3CJQ3GroaSc/039CixNuTjhXIQy4=";
+      phpExtensions = all: with all; [smbclient krb5];
+      testDependencies = pkgs: with pkgs; [samba];
     };
 }

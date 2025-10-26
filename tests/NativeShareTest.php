@@ -15,7 +15,7 @@ use Icewind\SMB\Options;
 use Icewind\SMB\System;
 use Icewind\SMB\TimeZoneProvider;
 
-class NativeShareTest extends AbstractShareTest {
+class NativeShareTest extends AbstractShareTestBase {
 	public function getServerClass(): string {
 		$this->requireBackendEnv('libsmbclient');
 		if (!function_exists('smbclient_state_new')) {

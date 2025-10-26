@@ -27,7 +27,7 @@ use Icewind\Streams\CallbackWrapper;
 use Icewind\SMB\Native\NativeShare;
 use Icewind\SMB\Native\NativeServer;
 
-class Share extends AbstractShare {
+final class Share extends AbstractShare {
 	/**
 	 * @var IServer $server
 	 */

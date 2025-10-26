@@ -6,10 +6,11 @@
     xmlns="https://getpsalm.org/schema/config"
     xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
     findUnusedCode="false"
+    ensureOverrideAttribute="false"
 >
     <stubs>
-        <file name="tests/krb.phpstub" preloadClasses="true"/>
-        <file name="tests/smbclient.phpstub" preloadClasses="true"/>
+        <file name="stubs/krb.stub" preloadClasses="true"/>
+        <file name="stubs/smbclient.stub" preloadClasses="true"/>
     </stubs>
     <projectFiles>
         <directory name="src" />
