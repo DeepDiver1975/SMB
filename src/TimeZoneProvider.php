@@ -5,7 +5,10 @@
  */
 namespace Icewind\SMB;
 
-final class TimeZoneProvider implements ITimeZoneProvider {
+/**
+ * @psalm-suppress ClassMustBeFinal
+ */
+class TimeZoneProvider implements ITimeZoneProvider {
 	/**
 	 * @var string[]
 	 */
