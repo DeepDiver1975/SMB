@@ -62,8 +62,7 @@ jobs:
           nix build .#apps.x86_64-linux.phpunit${{ matrix.php-version }}.program
       - name: PHPUnit Tests - smbclient
         run:
-          nix run .#phpunit${{ matrix.php-version }} -- tests -c
-          tests/phpunit.xml
+          nix run .#phpunit${{ matrix.php-version }} -- tests -c tests/phpunit.xml
         env:
           BACKEND: smbclient
       - name: PHPUnit Tests - libsmbclient
