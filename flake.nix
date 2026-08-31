@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-25.05";
+    nixpkgs.url = "nixpkgs/nixos-26.05";
     flakelight-php = {
       url = "git+https://codeberg.org/icewind/flakelight-php.git";
       inputs.nixpkgs.follows = "nixpkgs";
